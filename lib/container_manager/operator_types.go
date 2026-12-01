@@ -1,6 +1,6 @@
 package container_manager
 
 type OperatorState struct {
-	State string
+	State   string
 	Message string
 }

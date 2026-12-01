@@ -33,20 +33,20 @@ import (
 )
 
 type Agent struct {
-	ContainerManager container_manager.Manager
-	Client           *mqtt.MQTTClient
-	Conf             agentEntities.Configuration
+	ContainerManager       container_manager.Manager
+	Client                 *mqtt.MQTTClient
+	Conf                   agentEntities.Configuration
 	ControlOperatorTimeout time.Duration
-	StorageHandler lib.StorageHandler
+	StorageHandler         lib.StorageHandler
 }
 
 func NewAgent(containerManager container_manager.Manager, mqttClient *mqtt.MQTTClient, conf agentEntities.Configuration, controlOperatorTimeout time.Duration, storageHandler lib.StorageHandler) *Agent {
 	return &Agent{
-		ContainerManager: containerManager,
-		Client:           mqttClient,
-		Conf:             conf,
+		ContainerManager:       containerManager,
+		Client:                 mqttClient,
+		Conf:                   conf,
 		ControlOperatorTimeout: controlOperatorTimeout,
-		StorageHandler: storageHandler,
+		StorageHandler:         storageHandler,
 	}
 }
 
@@ -63,7 +63,7 @@ func (agent *Agent) Register() {
 		ControlMessage: controlEntities.ControlMessage{
 			Command: "register",
 		},
-		Conf: agentConf,
+		Conf:                  agentConf,
 		CurrentOperatorStates: allOperateStates,
 	})
 	agent.PublishMessage(constants.AgentsTopic, string(conf), 2)
@@ -76,14 +76,14 @@ func (agent *Agent) SendPong() {
 		logging.Logger.Error("Cant load all operator states during pong", "error", err.Error())
 		return
 	}
-	for idx, _ := range(allOperateStates) {
+	for idx, _ := range allOperateStates {
 		allOperateStates[idx].Time = time.Now()
 	}
 	out, err := json.Marshal(agentEntities.AgentInfoMessage{
 		ControlMessage: controlEntities.ControlMessage{
 			Command: "pong",
 		},
-		Conf: conf.GetConf(),
+		Conf:                  conf.GetConf(),
 		CurrentOperatorStates: allOperateStates,
 	})
 	if err != nil {

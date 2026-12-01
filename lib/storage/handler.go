@@ -1,10 +1,10 @@
 package storage
 
 import (
-	"github.com/SENERGY-Platform/analytics-fog-lib/lib/agent"
 	"context"
 	"database/sql"
 	"database/sql/driver"
+	"github.com/SENERGY-Platform/analytics-fog-lib/lib/agent"
 	"time"
 )
 
@@ -18,12 +18,11 @@ func New(db *sql.DB) *Handler {
 	return &Handler{db: db}
 }
 
-
 func (h *Handler) GetOperatorStates(ctx context.Context) ([]agent.OperatorState, error) {
 	query := "SELECT pipeline_id, operator_id, state, container_id, error FROM operator_states"
 	rows, err := h.db.QueryContext(ctx, query)
 	if err != nil {
-		return nil, err 
+		return nil, err
 	}
 	defer rows.Close()
 	allOperatorStates := []agent.OperatorState{}
@@ -51,7 +50,7 @@ func (h *Handler) SaveOperatorState(ctx context.Context, pipelineID, operatorID,
 
 	var count int
 
-	for rows.Next() {   
+	for rows.Next() {
 		if err := rows.Scan(&count); err != nil {
 			return err
 		}
@@ -85,7 +84,6 @@ func (h *Handler) DeleteOperator(ctx context.Context, pipelineID, operatorID str
 
 	return h.Commit(tx, txItf)
 }
-
 
 func (h *Handler) BeginTransaction(ctx context.Context, txItf driver.Tx) (*sql.Tx, error) {
 	if txItf != nil {

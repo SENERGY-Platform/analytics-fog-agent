@@ -5,10 +5,9 @@ import (
 	"log/slog"
 )
 
-
 var Logger *slog.Logger
 
-func InitLogger(outputWriter io.Writer,debug bool) (err error) {
+func InitLogger(outputWriter io.Writer, debug bool) (err error) {
 	logLevel := slog.LevelInfo
 	if debug {
 		logLevel = slog.LevelDebug
@@ -17,4 +16,3 @@ func InitLogger(outputWriter io.Writer,debug bool) (err error) {
 	slog.SetDefault(Logger)
 	return
 }
-

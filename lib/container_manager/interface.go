@@ -3,10 +3,10 @@ package container_manager
 import (
 	"errors"
 
+	"context"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/config"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/constants"
 	operatorEntities "github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
-	"context"
 )
 
 type Manager interface {
@@ -15,7 +15,7 @@ type Manager interface {
 	RemoveOperator(ctx context.Context, operatorID string) (err error)
 	GetOperatorState(ctx context.Context, operatorID string) (state OperatorState, err error)
 	UpdateOperator(ctx context.Context, operatorID string, updateRequest operatorEntities.StartOperatorControlCommand) (err error)
-	GetOperatorStates(ctx context.Context, ) (states map[string]OperatorState, err error)
+	GetOperatorStates(ctx context.Context) (states map[string]OperatorState, err error)
 }
 
 func NewManager(config *config.Config) (Manager, error) {

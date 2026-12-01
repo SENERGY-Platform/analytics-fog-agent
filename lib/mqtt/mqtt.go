@@ -14,16 +14,16 @@ import (
 func NewMQTTClient(brokerConfig mqtt.BrokerConfig, logger *slog.Logger) *mqtt.MQTTClient {
 	agentID := conf.GetConf().Id
 	topics := mqtt.TopicConfig{
-		agent.AgentsTopic + "/" + agentID: byte(2),
+		agent.AgentsTopic + "/" + agentID:         byte(2),
 		agent.GetStartOperatorAgentTopic(agentID): byte(2),
-		agent.GetStopOperatorAgentTopic(agentID): byte(2),
-		constants.MasterTopic:                       byte(2),
+		agent.GetStopOperatorAgentTopic(agentID):  byte(2),
+		constants.MasterTopic:                     byte(2),
 	}
 
 	return &mqtt.MQTTClient{
-		Broker:      brokerConfig,
-		TopicConfig: topics,
-		Logger:      logger,
+		Broker:           brokerConfig,
+		TopicConfig:      topics,
+		Logger:           logger,
 		OnConnectHandler: OnConnect,
 		SubscribeInitial: true,
 	}

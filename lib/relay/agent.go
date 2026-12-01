@@ -20,4 +20,3 @@ func (relay *RelayController) processComandForAgent(message []byte) {
 		relay.Agent.SendPong()
 	}
 }
-

@@ -7,13 +7,13 @@ import (
 	"io"
 	"os"
 
+	"github.com/SENERGY-Platform/analytics-fog-agent/lib/logging"
 	mqtt "github.com/SENERGY-Platform/analytics-fog-lib/lib/mqtt"
 	operatorEntities "github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
 	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/api/types/filters"
+	"github.com/docker/docker/api/types/image"
 	docker "github.com/docker/docker/client"
-	"github.com/SENERGY-Platform/analytics-fog-agent/lib/logging"
 )
 
 type DockerManager struct {
@@ -25,7 +25,7 @@ type DockerManager struct {
 func NewDockerManager(brokerHost string, brokerPort string, containerPullImage bool, containerNetwork string) *DockerManager {
 	return &DockerManager{
 		Broker: mqtt.BrokerConfig{
-			Host: brokerHost, // must not be localhost, as container has no access 
+			Host: brokerHost, // must not be localhost, as container has no access
 			Port: brokerPort,
 		},
 		ContainerPullImage: containerPullImage,
@@ -65,7 +65,7 @@ func (manager *DockerManager) GetOperatorState(ctx context.Context, operatorID s
 func (manager *DockerManager) UpdateOperator(ctx context.Context, operatorID string, updateRequest operatorEntities.StartOperatorControlCommand) (err error) {
 	return
 }
-	
+
 func (manager *DockerManager) GetOperatorStates(ctx context.Context) (states map[string]OperatorState, err error) {
 	return
 }
@@ -109,19 +109,19 @@ func (manager *DockerManager) RunContainer(ctx context.Context, imageName string
 	logging.Logger.Debug(fmt.Sprintf("Try to create docker container %s", imageName))
 
 	resp, err := cli.ContainerCreate(
-		ctx, 
+		ctx,
 		&container.Config{
 			Image: imageName,
 			Env:   env,
-		}, 
+		},
 		&container.HostConfig{
 			NetworkMode: container.NetworkMode(network),
 			RestartPolicy: container.RestartPolicy{
-				Name: "on-failure", // `always` when operator shall be started after reboot  
+				Name:              "on-failure", // `always` when operator shall be started after reboot
 				MaximumRetryCount: 5,
 			},
-		}, 
-		nil, 
+		},
+		nil,
 		nil,
 		"fog-"+pipelineId+"-"+operatorId,
 	)

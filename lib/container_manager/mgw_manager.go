@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/SENERGY-Platform/analytics-fog-agent/lib/logging"
 	"net/http"
 	"time"
-	"github.com/SENERGY-Platform/analytics-fog-agent/lib/logging"
 
 	mqtt "github.com/SENERGY-Platform/analytics-fog-lib/lib/mqtt"
 	operatorEntities "github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
@@ -15,10 +15,10 @@ import (
 )
 
 type MGWManager struct {
-	Broker        mqtt.BrokerConfig
+	Broker              mqtt.BrokerConfig
 	AuxDeploymentClient *aux_client.Client
-	DeploymentID string
-	ForcePullImg bool
+	DeploymentID        string
+	ForcePullImg        bool
 }
 
 func NewMGWManager(brokerHost, brokerPort, moduleManagerUrl, deploymentID string) *MGWManager {
@@ -29,8 +29,8 @@ func NewMGWManager(brokerHost, brokerPort, moduleManagerUrl, deploymentID string
 			Port: brokerPort,
 		},
 		AuxDeploymentClient: aux_client.New(baseClient, moduleManagerUrl),
-		DeploymentID: deploymentID,
-		ForcePullImg: true,
+		DeploymentID:        deploymentID,
+		ForcePullImg:        true,
 	}
 }
 func (manager *MGWManager) CreateAndStartOperator(ctx context.Context, startRequest operatorEntities.StartOperatorControlCommand) (containerId string, err error) {
@@ -128,7 +128,7 @@ func (manager *MGWManager) RestartOperator(ctx context.Context, operatorID strin
 	return
 }
 
-type Logger struct {}
+type Logger struct{}
 
 func (l Logger) Error(arg ...any) {
 	fmt.Println(arg[0].(string))
@@ -145,7 +145,7 @@ func (manager *MGWManager) WaitForJob(ctx context.Context, jobID string) (result
 	if jobResponse.Error != nil {
 		return jobResponse.Result, errors.New(fmt.Sprintf("Error: %s", jobResponse.Error.Message))
 	}
-	return  jobResponse.Result, nil
+	return jobResponse.Result, nil
 }
 
 func (manager *MGWManager) CreateAuxDeploymentRequest(request operatorEntities.StartOperatorControlCommand) (auxDepRequest mgw_model.AuxDepReq, err error) {
@@ -154,16 +154,16 @@ func (manager *MGWManager) CreateAuxDeploymentRequest(request operatorEntities.S
 		return
 	}
 	configs := map[string]string{
-		"INPUT": inputTopics,
-		"CONFIG": config,
+		"INPUT":           inputTopics,
+		"CONFIG":          config,
 		"OPERATOR_CONFIG": operatorConfig,
-		"BROKER_HOST": manager.Broker.Host,
-		"BROKER_PORT": manager.Broker.Port,
+		"BROKER_HOST":     manager.Broker.Host,
+		"BROKER_PORT":     manager.Broker.Port,
 	}
 	auxDepRequest = mgw_model.AuxDepReq{
-		Image: request.ImageId,
+		Image:   request.ImageId,
 		Configs: configs,
-		Ref: "operator",
+		Ref:     "operator",
 	}
 	return
 }

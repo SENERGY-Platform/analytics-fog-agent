@@ -25,13 +25,13 @@ import (
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/agent"
 
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/conf"
-	"github.com/SENERGY-Platform/analytics-fog-agent/lib/relay"
-	"github.com/SENERGY-Platform/analytics-fog-agent/migrations"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/config"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/container_manager"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/logging"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/mqtt"
+	"github.com/SENERGY-Platform/analytics-fog-agent/lib/relay"
 	"github.com/SENERGY-Platform/analytics-fog-agent/lib/storage"
+	"github.com/SENERGY-Platform/analytics-fog-agent/migrations"
 	mqttLib "github.com/SENERGY-Platform/analytics-fog-lib/lib/mqtt"
 
 	srv_base "github.com/SENERGY-Platform/go-service-base/srv-base"
@@ -64,7 +64,7 @@ func main() {
 		ec = 1
 		return
 	}
-	
+
 	logging.Logger.Debug("config: " + srv_base.ToJsonStr(config))
 
 	watchdog := watchdog.New(syscall.SIGINT, syscall.SIGTERM)
@@ -98,7 +98,7 @@ func main() {
 	mqttClient.SetSubscriptionHandler(subscriptionHandler)
 
 	mqttClient.ConnectMQTTBroker(nil, nil)
-	
+
 	go agent.Register()
 
 	watchdog.RegisterStopFunc(func() error {
